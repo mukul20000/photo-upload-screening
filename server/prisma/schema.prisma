@@ -1,0 +1,77 @@
+// #secure
+// Aragon.ai Photo Upload & Validation Studio — PostgreSQL schema.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ImageStatus {
+  PENDING
+  PROCESSING
+  ACCEPTED
+  REJECTED
+  FAILED
+}
+
+// Closed vocabulary: rejection codes are never free text from a parser or exception.
+enum RejectionCode {
+  UNSUPPORTED_FORMAT
+  FILE_TOO_SMALL
+  LOW_RESOLUTION
+  DUPLICATE_IMAGE
+  BLURRY_IMAGE
+  NO_FACE
+  MULTIPLE_FACES
+  FACE_TOO_SMALL
+  PROCESSING_FAILED
+}
+
+model UploadBatch {
+  id        String   @id @default(uuid()) @db.Uuid
+  // SHA-256 (hex) of the batch capability token. The raw token is returned once
+  // at creation and never stored, so a database read cannot replay it.
+  tokenHash String   @unique @db.Char(64)
+  createdAt DateTime @default(now())
+  images    Image[]
+}
+
+model Image {
+  id               String         @id @default(uuid()) @db.Uuid
+  batchId          String         @db.Uuid
+  batch            UploadBatch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  // Display-only, sanitised and length-capped. Never used to build a storage key or path.
+  originalFilename String         @db.VarChar(255)
+  // Server-detected (magic bytes) type, never the client-declared header.
+  mimeType         String         @db.VarChar(32)
+  fileSizeBytes    Int
+  width            Int?
+  height           Int?
+  // Server-generated: batches/{batchId}/{uuid}.jpg
+  s3Key            String?        @db.VarChar(128)
+  // Only populated when a public CDN base URL is configured; otherwise short-lived signed URLs are issued per read.
+  publicUrl        String?        @db.VarChar(1024)
+  status           ImageStatus    @default(PENDING)
+  rejectionCode    RejectionCode?
+  rejectionReason  String?        @db.VarChar(255)
+  sha256Hash       String?        @db.Char(64)
+  // 64-bit dHash, 16 hex characters.
+  perceptualHash   String?        @db.Char(16)
+  blurScore        Float?
+  faceCount        Int?
+  faceAreaRatio    Float?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  // Categorised listing: WHERE batchId = ? [AND status = ?] ORDER BY createdAt.
+  @@index([batchId, status, createdAt])
+  // Exact-duplicate lookup inside one batch.
+  @@index([batchId, sha256Hash])
+  // Stale-job sweeper: WHERE status = 'PROCESSING' AND updatedAt < ?
+  @@index([status, updatedAt])
+}
+// #secure

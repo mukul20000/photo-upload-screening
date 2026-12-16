@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/dropzone.tsx","./src/components/guidelines.tsx","./src/components/photogrid.tsx","./src/components/progressheader.tsx","./src/components/uploadqueue.tsx","./src/components/uploadsidebar.tsx","./src/hooks/usebatchuploads.ts","./src/lib/api.ts","./src/lib/files.ts","./vite.config.ts"],"errors":true,"version":"5.9.3"}
