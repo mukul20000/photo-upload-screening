@@ -60,17 +60,22 @@ With no photos yet, the main panel shows the expandable **Photo Requirements** a
 
 ### Mixed batch — accepted vs. rejected
 
-![Accepted and rejected photos with rejection badges](images/image%20copy.png)
+![One accepted portrait, plus a group photo and a notebook photo rejected](images/image%20copy%204.png)
 
 | Test photo | Expected | Result |
 |---|---|---|
 | Studio portrait, one person | `ACCEPTED` | ✅ accepted |
+| Three friends | `MULTIPLE_FACES` | ✅ "Multiple faces detected" (3 faces) |
+| Notebook + coffee mug, no person | `NO_FACE` | ✅ "No face detected". Before the face-mesh fix, the detector read the mug as a face (score 0.51) and **accepted** this photo. It is now rejected. |
+
+The same UI run also produced these outcomes (not shown in this screenshot):
+
+| Test photo | Expected | Result |
+|---|---|---|
 | Office portrait, one person | `ACCEPTED` | ✅ accepted |
 | Selfie with motion blur | `BLURRY_IMAGE` | ✅ "Blurry face detected" (variance 97 < 100) |
 | Empty plaza, no person | `NO_FACE` | ✅ "No face detected" |
-| Three friends | `MULTIPLE_FACES` | ✅ "Multiple faces detected" (3 faces) |
 | Re-upload of the office portrait | `DUPLICATE_IMAGE` | ✅ "Duplicate photo" |
-| Notebook + coffee mug, no person | `NO_FACE` | ❌ **accepted in this screenshot.** The detector read the mug as a face (0.51). **Fixed** by face-mesh verification; it now returns `NO_FACE`. |
 
 Hovering a rejection badge shows how to fix it, and each card has a delete (trash) button on hover.
 
