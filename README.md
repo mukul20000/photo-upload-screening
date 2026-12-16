@@ -13,7 +13,7 @@ No Docker, Redis or message broker is needed to boot.
 
 ## 1. Setup
 
-**Prerequisites:** Node.js 20.11+ (tested on 23.x), PostgreSQL 14+, and an S3-compatible bucket (AWS S3, Cloudflare R2, Supabase Storage or MinIO).
+**Prerequisites:** Node.js 20.11+ (tested on 23.x), PostgreSQL 14+, and an S3-compatible bucket (AWS S3, Cloudflare R2).
 
 ```bash
 # 1. API
