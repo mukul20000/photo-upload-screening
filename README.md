@@ -1,4 +1,4 @@
-# Aragon.ai — Photo Upload & Validation Studio
+# PhotoScreen — Photo Upload & Validation Studio
 
 A full-stack app for uploading selfies and screening them for quality. Users drop in photos. The API checks file bytes, normalises the images and runs six quality rules in contained worker processes. The UI then sorts the results into **accepted** and **rejected** photos, and each rejection says how to fix it.
 

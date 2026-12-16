@@ -17,7 +17,7 @@ export function UploadSidebar({ queue, readyCount, isUploading, onFiles, onRemov
   return (
     <aside className="flex w-full flex-col gap-5 border-b border-slate-200 bg-white p-6 lg:h-screen lg:w-[360px] lg:flex-none lg:overflow-y-auto lg:border-r lg:border-b-0">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">Aragon.ai</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">PhotoScreen</p>
         <h1 className="mt-1 text-2xl font-semibold text-slate-900">Upload photos</h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Upload <strong>4–10 varied, clear selfies</strong>: different outfits, backgrounds and expressions. Only you in
