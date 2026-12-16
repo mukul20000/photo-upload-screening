@@ -1,4 +1,4 @@
-Build a production-grade full-stack photo upload and AI quality-screening web application ("Aragon.ai Photo Upload & Validation Studio") using React (Vite + TypeScript + Tailwind CSS) on the frontend and Node.js + Express + TypeScript + Prisma + PostgreSQL + AWS S3 SDK on the backend.
+Build a production-grade full-stack photo upload and AI quality-screening web application ("PhotoScreen — Photo Upload & Validation Studio") using React (Vite + TypeScript + Tailwind CSS) on the frontend and Node.js + Express + TypeScript + Prisma + PostgreSQL + AWS S3 SDK on the backend.
 
 ### Core Architecture & Rules
 Do NOT over-engineer with heavy external infrastructure (no Docker/Redis/RabbitMQ required to boot). Keep local setup frictionless (`npm install` + `npx prisma migrate dev` + `npm run dev`) while structuring modules cleanly so production swaps (BullMQ, S3 presigned URLs) are isolated behind clean interfaces.

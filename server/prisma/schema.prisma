@@ -1,5 +1,5 @@
 // #secure
-// Aragon.ai Photo Upload & Validation Studio — PostgreSQL schema.
+// PhotoScreen — Photo Upload & Validation Studio PostgreSQL schema.
 
 generator client {
   provider = "prisma-client-js"

@@ -1,8 +1,8 @@
 {
-  "name": "aragon-photo-studio-server",
+  "name": "photoscreen-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Aragon.ai Photo Upload & Validation Studio — API server",
+  "description": "PhotoScreen — Photo Upload & Validation Studio API server",
   "main": "dist/index.js",
   "engines": {
     "node": ">=20.11"
