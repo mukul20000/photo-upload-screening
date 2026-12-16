@@ -7,7 +7,7 @@ A full-stack app for uploading selfies and screening them for quality. Users dro
 | `client/` | React 19, Vite 8, TypeScript, Tailwind CSS 4, `heic2any` (lazy-loaded HEIC previews) |
 | `server/` | Node.js ≥ 20.11, Express 5, TypeScript (ESM), Prisma 6, PostgreSQL, `@aws-sdk/client-s3`, `multer` (memory), `file-type`, `sharp`, `heic-convert`, `@vladmandic/human` on the TF.js **WASM** backend |
 
-No Docker, Redis or message broker is needed to boot. The production pieces (BullMQ/SQS, shared rate-limit store, presigned uploads) sit behind small interfaces, so you can swap them in without touching the rest of the code.
+No Docker, Redis or message broker is needed to boot.
 
 ---
 
